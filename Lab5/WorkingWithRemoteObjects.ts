@@ -54,7 +54,7 @@ export default function WorkingWithRemoteObjects(app) {
   const getModuleName = (req, res) => {
     res.json(module.name);
   };
-  app.get("/lab5/assignment/name", getModuleName);
+  app.get("/lab5/module/name", getModuleName);
 
   const setModuleName = (req, res) => {
     const { newName } = req.params; 
