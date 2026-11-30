@@ -1,13 +1,19 @@
 import UsersDao from "./dao";
 
-export default function UserRoutes(app, db) {
-  const dao = UsersDao(db);
+export default function UserRoutes(app) {
+  const dao = UsersDao();
   let currentUser = null;
 
-  const signin = (req, res) => {
-  const { username, password } = req.body;
-  const currentUser = dao.findUsersByCredentials(username, password);
-  if (currentUser) {
+  const findAllUsers = async (req, res) => {
+    const users = await dao.findAllUsers();
+    res.json(users);
+  };
+  app.get("/api/users", findAllUsers);
+
+  const signin = async (req, res) => {
+    const { username, password } = req.body;
+    const currentUser = await dao.findUserByCredentials(username, password);
+    if (currentUser) {
       req.session["currentUser"] = currentUser;
       res.json(currentUser);
     } else {
@@ -16,13 +22,13 @@ export default function UserRoutes(app, db) {
   };
   app.post("/api/users/signin", signin);
 
-  const signup = (req, res) => {
-    const user = dao.findUserByUsername(req.body.username);
+  const signup = async (req, res) => {
+    const user = await dao.findUserByUsername(req.body.username);
     if (user) {
-      res.status(400).json({ message: "Username already in use" });
+      res.status(400).json({ message: "Username already taken" });
       return;
     }
-    const currentUser = dao.createUser(req.body);
+    const currentUser = await dao.createUser(req.body);
     req.session["currentUser"] = currentUser;
     res.json(currentUser);
   };
