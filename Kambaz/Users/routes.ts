@@ -2,7 +2,6 @@ import UsersDao from "./dao";
 
 export default function UserRoutes(app) {
   const dao = UsersDao();
-  let currentUser = null;
 
   const findAllUsers = async (req, res) => {
     const { role, name } = req.query;
