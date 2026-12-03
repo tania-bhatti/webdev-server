@@ -14,6 +14,7 @@ import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 import TodosRoutes from "./Lab6/routes";
 import QuizRoutes from "./Kambaz/Quizzes/Quiz/routes";
+import AttemptsRoutes from "./Kambaz/Quizzes/Attempts/routes";
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
@@ -46,6 +47,7 @@ ModuleRoutes(app);
 AssignmentRoutes(app, db);
 EnrollmentRoutes(app, db);
 QuizRoutes(app);
+AttemptsRoutes(app);
 app.get("/lab6/connection", (req, res) => {
   const { readyState, name, host, port } = mongoose.connection;
   const states = ["disconnected", "connected", "connecting", "disconnecting"];
