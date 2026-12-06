@@ -3,12 +3,19 @@ import EnrollmentsDao from "../Enrollments/dao";
 
 export default function CoursesRoutes(app) {
   const dao = CoursesDao(); 
-
+  const enrollmentsDao = EnrollmentsDao();
   const findAllCourses = async (req, res) => {
     const courses = await dao.findAllCourses();
     res.send(courses); 
   }
   app.get("/api/courses", findAllCourses); 
+
+  const findUsersForCourse = async (req, res) => {
+    const { cid } = req.params;
+    const users = await enrollmentsDao.findUsersForCourse(cid);
+    res.json(users);
+  };
+  app.get("/api/courses/:cid/users", findUsersForCourse);
 
   const findCourseById = async (req, res) => {
     const course = await dao.findCourseById(req.params.courseId);
