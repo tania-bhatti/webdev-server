@@ -9,6 +9,13 @@ export default function AttemptsRoutes(app) {
   };
   app.get("/api/attempts", findAllAttempts);
 
+  const findAttemptById = async (req, res) => {
+    const { attemptId } = req.params; 
+    const attempts = await dao.findAttemptById(attemptId); 
+    res.json(attempts); 
+  }
+  app.get("/api/attempts/:attemptId", findAttemptById);
+
   const findAttemptsByQuizId = async (req, res) => {
     const { quizId } = req.params; 
     const attempts = await dao.findAttemptsByQuizId(quizId); 
