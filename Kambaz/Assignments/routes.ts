@@ -8,7 +8,11 @@ export default function AssignmentRoutes(app) {
     res.json(assignment);
   };
   const createAssignmentForCourse = async (req, res) => {
-    const assignment = await dao.createAssignment(req.body);
+    const { courseId } = req.params;
+    const assignment = await dao.createAssignment({
+      ...req.body, 
+      course: courseId, 
+    });
     res.json(assignment); 
   };
   const updateAssignment = async (req, res) => {
