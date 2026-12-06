@@ -12,9 +12,9 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
-import TodosRoutes from "./Lab6/routes";
 import QuizRoutes from "./Kambaz/Quizzes/Quiz/routes";
 import AttemptsRoutes from "./Kambaz/Quizzes/Attempts/routes";
+import TodosRoutes from "./Lab6/todo/routes";
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
@@ -44,14 +44,28 @@ app.use(express.json());
 UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
-AssignmentRoutes(app, db);
-EnrollmentRoutes(app, db);
 QuizRoutes(app);
 AttemptsRoutes(app);
+AssignmentRoutes(app);
+EnrollmentRoutes(app);
+
 app.get("/lab6/connection", (req, res) => {
   const { readyState, name, host, port } = mongoose.connection;
   const states = ["disconnected", "connected", "connecting", "disconnecting"];
   res.json({ readyState, status: states[readyState], name, host, port });
+});
+
+app.get("/lab6/status", (req, res) => {
+  const { readyState, name, host, port } = mongoose.connection;
+  const states = ["disconnected", "connected", "connecting", "disconnecting"];
+  const hasConnectionString = process.env.DATABASE_CONNECTION_STRING !== undefined
+  res.json({ 
+    mongo: readyState === 1 && hasConnectionString,
+    database: mongoose.connection.name,
+    note: hasConnectionString
+      ? "DATABASE_CONNECTION_STRING set" 
+      :  "DATABASE_CONNECTION_STRING not set", 
+    status: states[readyState], name, host, port });
 });
 
 TodosRoutes(app);
