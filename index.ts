@@ -51,6 +51,12 @@ app.get("/lab6/connection", (req, res) => {
   res.json({ readyState, status: states[readyState], name, host, port });
 });
 
+app.get("/lab6/status", (req, res) => {
+  const { readyState, name, host, port } = mongoose.connection;
+  const states = ["disconnected", "connected", "connecting", "disconnecting"];
+  res.json({ readyState, status: states[readyState], name, host, port });
+});
+
 TodosRoutes(app);
 Lab5(app);
 Hello(app);
