@@ -54,7 +54,14 @@ app.get("/lab6/connection", (req, res) => {
 app.get("/lab6/status", (req, res) => {
   const { readyState, name, host, port } = mongoose.connection;
   const states = ["disconnected", "connected", "connecting", "disconnecting"];
-  res.json({ readyState, status: states[readyState], name, host, port });
+  const hasConnectionString = process.env.DATABASE_CONNECTION_STRING !== undefined
+  res.json({ 
+    mongo: readyState === 1 && hasConnectionString,
+    database: mongoose.connection.name,
+    note: hasConnectionString
+      ? "DATABASE_CONNECTION_STRING set" 
+      :  "DATABASE_CONNECTION_STRING not set", 
+    status: states[readyState], name, host, port });
 });
 
 TodosRoutes(app);
