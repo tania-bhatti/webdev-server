@@ -3,26 +3,13 @@ import AttemptsDao from "./dao";
 export default function AttemptsRoutes(app) {
   const dao = AttemptsDao(); 
 
-  const findAllAttempts = async (req, res) => {    
-    const attempts = await dao.findAllAttempts(); 
-    res.json(attempts); 
-  };
-  app.get("/api/attempts", findAllAttempts);
-
   const findAttemptById = async (req, res) => {
     const { attemptId } = req.params; 
     const attempts = await dao.findAttemptById(attemptId); 
     res.json(attempts); 
   }
   app.get("/api/attempts/:attemptId", findAttemptById);
-
-  const findAttemptsByQuizId = async (req, res) => {
-    const { quizId } = req.params; 
-    const attempts = await dao.findAttemptsByQuizId(quizId); 
-    res.json(attempts); 
-  };
-  app.get("/api/attempts/quiz/:quizId", findAttemptsByQuizId); 
-
+  
   const findAttemptsByStudentId = async (req, res) => {
     const { studentId } = req.params; 
     const attempts = await dao.findAttemptsByStudentId(studentId); 
