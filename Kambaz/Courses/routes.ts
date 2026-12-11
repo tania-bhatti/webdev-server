@@ -25,6 +25,10 @@ export default function CoursesRoutes(app) {
 
   const createCourse = async (req, res) => {
     const newCourse = await dao.createCourse(req.body);
+    const currentUser = req.session["currentUser"];
+    if (currentUser) {
+      await enrollmentsDao.enrollUserInCourse(currentUser._id, newCourse._id);
+    }
     res.json(newCourse);
   };
   app.post("/api/courses", createCourse);
